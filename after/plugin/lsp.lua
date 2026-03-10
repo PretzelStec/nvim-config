@@ -3,7 +3,8 @@ require('mason').setup()
 local nvim_lsp = require('lspconfig')
 local servers = { 
     "tsserver",
-    "clangd"
+    "clangd",
+    "gopls"
 }
 
 local on_attach = function(client, bufnr)

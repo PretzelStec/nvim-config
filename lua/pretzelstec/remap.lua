@@ -15,10 +15,23 @@ nnoremap("<leader>1", "1gt")
 
 local builtin = require('telescope.builtin')
 nnoremap("<leader>ff", builtin.git_files)
+vim.keymap.set("n", "<leader>ss", builtin.buffers)
 nnoremap("<leader>bb", builtin.git_status)
 nnoremap("<leader>vv", builtin.git_bcommits)
--- nnoremap("<leader>gg", builtin.live_grep)
+nnoremap("<leader>gg", builtin.live_grep)
 
 local nvimTree = require("nvim-tree.api")
-nnoremap("<leader>q", nvimTree.tree.open)
+-- nnoremap("<leader>q", nvimTree.tree.open)
 nnoremap("<leader>t", nvimTree.node.open.tab)
+
+vim.keymap.set("n", "<leader>q", function()
+  if vim.bo.filetype == "NvimTree" then
+    vim.cmd("wincmd p") -- go back to previous window
+  else
+    nvimTree.tree.find_file({
+      open = true,
+      focus = true,
+    })
+  end
+end, { desc = "Toggle tree reveal" })
+
